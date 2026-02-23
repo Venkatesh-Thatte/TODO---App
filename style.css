@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #000430;
+    --secondaryBackground: #171c48;
+    --text: #fff;
+    --purple: #828dff;
+    --teal: #24feee;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 120px auto 0 auto;
+    max-width: 500px;
+}
+
+/* ✅ Task Progress Stats */
+.stats-container {
+    padding: 30px;
+    border-radius: 20px;
+    border: 2px solid var(--purple);
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    width: 100%;
+}
+
+.details {
+    width: 100%;
+}
+
+.details p{
+    margin: 8px;
+}
+
+#progressBar {
+    width: 100%;
+    height: 10px;
+    background-color: var(--secondaryBackground);
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+#progress {
+    width: 80%;
+    height: 10px;
+    background-color: var(--teal);
+    border-radius: 10px;
+    transition: width 0.3s ease-in-out;
+}
+
+#numbers {
+    width: 100px;
+    height: 100px;
+    background-color: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 240px;
+}
+
+/* ✅ Input Form Styling */
+form {
+    margin-top: 60px;
+    width: 100%;
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 16px;
+    background: var(--secondaryBackground);
+    border: 1px solid var(--purple);
+    border-radius: 10px;
+    outline: none;
+    color: var(--text);
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+/* 🔹 Input Focus Effect */
+input:focus {
+    border: 2px solid var(--teal);
+}
+
+/* ✅ Button Styling */
+button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--purple);
+    color: var(--text);
+    font-size: 30px;
+    font-weight: bold;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+/* 🔹 Hover & Click Effect */
+button:hover {
+    background-color: var(--teal);
+}
+
+button:active {
+    transform: scale(0.9);
+}
+
+/* ✅ Task List Styling */
+#task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+    width: 100%;
+    list-style: none;
+}
+
+.taskItem {
+    width: 100%;
+    display: flex;
+    background-color: var(--secondaryBackground);
+    padding: 10px;
+    border-radius: 10px;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s ease-in-out;
+}
+
+/* ✅ Task Checkbox Styling */
+.task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    appearance: none;
+    border: 2px solid var(--teal);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+}
+
+/* 🔹 Custom Checkbox Checked Effect */
+.task input[type="checkbox"]:checked {
+    background-color: var(--teal);
+    border: 2px solid var(--teal);
+    position: relative;
+}
+
+.task input[type="checkbox"]:checked::before {
+    content: "✔";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--background);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ✅ Completed Task Effect */
+.completed p {
+    text-decoration: line-through;
+    color: var(--teal);
+    transition: 0.3s ease-in-out;
+}
+
+/* ✅ Icons Styling */
+.taskItem img {
+    width: 24px;
+    height: 24px;
+    margin: 0 10px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+/* 🔹 Hover Effects */
+.taskItem img:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
